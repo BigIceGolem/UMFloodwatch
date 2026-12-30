@@ -14,12 +14,12 @@ WIA2007 group project: users report drains, AI checks whether they are blocked, 
 
 | Member | Part | Main files (create them if missing) |
 |---|---|---|
-| 1 | Home, Safety, navigation | `HomeFragment`, `SafetyFragment` and their layouts |
-| 2 | AI model | `DrainClassifier.java`, model file in `assets` |
-| 3 | Camera and report | `ReportFragment`, `fragment_report.xml` |
-| 4 | Database | `Report.java`, `ReportRepository.java` |
-| 5 | Map | `MapFragment`, `fragment_map.xml` |
-| 6 | Weather and risk | `WeatherService.java`, `RiskCalculator.java` |
+| Amirun | Home, Safety, navigation | `HomeFragment`, `SafetyFragment` and their layouts |
+| Ammar,Aiman | AI model | `DrainClassifier.java`, model file in `assets` |
+| Haziq | Camera and report | `ReportFragment`, `fragment_report.xml` |
+| Hazim | Database | `Report.java`, `ReportRepository.java` |
+| Aasim | Map | `MapFragment`, `fragment_map.xml` |
+| Hakimi | Weather and risk | `WeatherService.java`, `RiskCalculator.java` |
 
 Java files go in `app/src/main/java/my/edu/um/Umfloodwatch` (capital **U**).
 
