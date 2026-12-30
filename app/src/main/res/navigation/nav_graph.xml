@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/DestHome">
+
+    <fragment android:id="@+id/DestHome"
+        android:name="my.edu.um.Umfloodwatch.HomeFragment" android:label="Home" />
+    <fragment android:id="@+id/DestReport"
+        android:name="my.edu.um.Umfloodwatch.ReportFragment" android:label="Report" />
+    <fragment android:id="@+id/DestMap"
+        android:name="my.edu.um.Umfloodwatch.MapFragment" android:label="Map" />
+    <fragment android:id="@+id/DestSafety"
+        android:name="my.edu.um.Umfloodwatch.SafetyFragment" android:label="Safety" />
+</navigation>
