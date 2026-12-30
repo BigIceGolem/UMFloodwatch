@@ -1,4 +1,4 @@
-# UMFloodwatch
+
 # UMFloodwatch
 
 WIA2007 group project: users report drains, AI checks whether they are blocked, and the app shows a flood risk level.
