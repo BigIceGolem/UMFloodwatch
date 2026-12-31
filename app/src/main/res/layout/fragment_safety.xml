@@ -1,7 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:gravity="center"
-    android:text="Safety"
-    android:textSize="24sp" />
+    android:layout_height="match_parent">
+
+    <LinearLayout android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+
+        <Button android:id="@+id/btnEmergency" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Call 999" />
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="24dp" android:textSize="18sp"
+            android:text="Flood safety tips\n\n• Do not walk or drive through flood water.\n• Move to higher ground.\n• Stay away from drains and fast-moving water.\n• Keep clear of electrical equipment in wet areas." />
+    </LinearLayout>
+</ScrollView>
