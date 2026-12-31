@@ -25,6 +25,6 @@ public class RiskCalculator {
             boolean blocked = "blocked".equalsIgnoreCase(label);
             String level = riskLevel(blocked, rainMm);
             String drainState = blocked ? "blocked drain" : ("unsure".equalsIgnoreCase(label) ? "unsure drain status" : "clear drain");
-            return level + "risk alert : " + drainState + "with" + rainMm + " mm forecast rain in the next 3 hours.";
+            return level + "risk alert: " + drainState + " with " + rainMm + " mm forecast rain in the next 3 hours.";
         }
 }

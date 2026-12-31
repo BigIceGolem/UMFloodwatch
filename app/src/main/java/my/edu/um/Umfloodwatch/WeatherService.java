@@ -34,7 +34,7 @@ public class WeatherService {
             HttpURLConnection con = null;
 
             try {
-                String urlStr = "https://api.open-meteo.com/v1/forecast" + "?latitude=" + lat + "&longitude=" + lon + "&hourly=precipitation" + "&forecast_days=1";
+                String urlStr = "https://api.open-meteo.com/v1/forecast" + "?latitude=" + lat + "&longitude=" + lon + "&hourly=precipitation" + "&forecast_hours=3";
 
                 URL url = new URL(urlStr);
                 con = (HttpURLConnection) url.openConnection();
