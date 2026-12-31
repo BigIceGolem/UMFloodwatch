@@ -1,2 +1,3 @@
-0 clear
-1 blocked
+0 Clear Drain
+1 Blocked Drain
+2 Not Drain

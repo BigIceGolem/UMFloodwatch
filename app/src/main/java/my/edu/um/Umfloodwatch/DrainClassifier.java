@@ -2,7 +2,6 @@ package my.edu.um.Umfloodwatch;
 import android.content.Context;
 import android.content.res.AssetFileDescriptor;
 import android.graphics.Bitmap;
-import android.os.SystemClock;
 
 import org.tensorflow.lite.Interpreter;
 
@@ -38,7 +37,7 @@ public class DrainClassifier implements DrainClassifierApi {
 
     @Override
     public DrainCheckResult classify(Bitmap bitmap) {
-        long start = SystemClock.elapsedRealtime();
+        long start = System.currentTimeMillis();
 
         Bitmap scaled = Bitmap.createScaledBitmap(bitmap, INPUT_SIZE, INPUT_SIZE, true);
         fillInputBuffer(scaled);
@@ -67,7 +66,7 @@ public class DrainClassifier implements DrainClassifierApi {
             status = DrainCheckResult.Status.CLEAR;
         }
 
-        long elapsed = SystemClock.elapsedRealtime() - start;
+        long elapsed = System.currentTimeMillis() - start;
         return new DrainCheckResult(status, rawLabel, bestProb, elapsed);
     }
 
@@ -92,8 +91,8 @@ public class DrainClassifier implements DrainClassifierApi {
     }
 
     private MappedByteBuffer loadModelFile(Context context, String fileName) throws IOException {
-        AssetFileDescriptor fileDescriptor = context.getAssets().openFd(fileName);
-        try (FileInputStream inputStream = new FileInputStream(fileDescriptor.getFileDescriptor())) {
+        try (AssetFileDescriptor fileDescriptor = context.getAssets().openFd(fileName);
+             FileInputStream inputStream = new FileInputStream(fileDescriptor.getFileDescriptor())) {
             FileChannel fileChannel = inputStream.getChannel();
             long startOffset = fileDescriptor.getStartOffset();
             long declaredLength = fileDescriptor.getDeclaredLength();
