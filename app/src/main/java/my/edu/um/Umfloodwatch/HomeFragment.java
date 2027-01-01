@@ -1,11 +1,15 @@
 package my.edu.um.Umfloodwatch;
 
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
+import androidx.core.widget.TextViewCompat;
 import androidx.fragment.app.Fragment;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import java.util.Locale;
 
 public class HomeFragment extends Fragment {
@@ -18,6 +22,9 @@ public class HomeFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         TextView risk = view.findViewById(R.id.tvRisk);
         TextView detail = view.findViewById(R.id.tvDetail);
+        view.findViewById(R.id.btnReport).setOnClickListener(v ->
+                ((BottomNavigationView) requireActivity().findViewById(R.id.bottom_nav))
+                        .setSelectedItemId(R.id.DestReport));
 
         ReportRepository.getInstance(requireContext()).hasRecentBlockedReport(24, blocked -> {
             // The user may have left this tab while loading.
@@ -41,6 +48,8 @@ public class HomeFragment extends Fragment {
                 } else {
                     String level = RiskCalculator.riskLevel(blocked != null && blocked, rainMm);
                     risk.setText((blocked == null ? "Rain-only risk: " : "Flood risk: ") + level);
+                    TextViewCompat.setCompoundDrawableTintList(risk, ColorStateList.valueOf(
+                            ContextCompat.getColor(requireContext(), MapFragment.riskColour(level))));
                     detail.setText(String.format(Locale.US, "%.1f mm forecast in the next 3 hours.\n", rainMm) + drains);
                 }
             });
