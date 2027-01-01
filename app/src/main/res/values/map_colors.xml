@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Used by the map pins, the legend and the details panel. -->
+    <color name="risk_high">#D32F2F</color>
+    <color name="risk_medium">#F57C00</color>
+    <color name="risk_low">#388E3C</color>
+    <color name="risk_unknown">#1976D2</color>
+</resources>

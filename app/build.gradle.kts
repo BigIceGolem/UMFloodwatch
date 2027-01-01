@@ -43,6 +43,7 @@ dependencies {
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
+    implementation(libs.osmdroid)
     implementation(libs.navigation.fragment)
     implementation(libs.navigation.ui)
     implementation("org.tensorflow:tensorflow-lite:2.16.1")
