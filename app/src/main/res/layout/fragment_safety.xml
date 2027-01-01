@@ -1,17 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
-
-    <LinearLayout android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical" android:padding="24dp">
-
-        <Button android:id="@+id/btnEmergency" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:text="Call 999" />
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="24dp" android:textSize="18sp"
-            android:text="Flood safety tips\n\n• Do not walk or drive through flood water.\n• Move to higher ground.\n• Stay away from drains and fast-moving water.\n• Keep clear of electrical equipment in wet areas." />
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+    <LinearLayout style="@style/Header">
+        <TextView style="@style/HeaderTitle" android:text="Safety" />
+        <TextView style="@style/HeaderSubtitle" android:text="Emergency help and flood tips" />
     </LinearLayout>
-</ScrollView>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <LinearLayout style="@style/ScreenBody">
+        <com.google.android.material.card.MaterialCardView style="@style/AppCard">
+            <LinearLayout style="@style/CardBody">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="In an emergency" android:textSize="18sp" android:textStyle="bold" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Opens your dialler. You press call." android:textSize="14sp" />
+                <Button android:id="@+id/btnEmergency" style="@style/WideButton"
+                    android:text="Call 999" android:backgroundTint="@color/risk_high"
+                    android:textColor="@color/white" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView style="@style/AppCard">
+            <LinearLayout style="@style/CardBody">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="During a flood" android:textSize="18sp" android:textStyle="bold" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="• Do not walk or drive through flood water.\n• Move to higher ground.\n• Stay away from drains and fast-moving water.\n• Keep clear of electrical equipment in wet areas." android:textSize="16sp" android:layout_marginTop="8dp" android:lineSpacingExtra="4dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

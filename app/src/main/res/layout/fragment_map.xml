@@ -5,6 +5,11 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
+    <LinearLayout style="@style/Header">
+        <TextView style="@style/HeaderTitle" android:text="Flood map" />
+        <TextView style="@style/HeaderSubtitle" android:text="Tap a pin to see details" />
+    </LinearLayout>
+
     <com.google.android.material.card.MaterialCardView
         style="?attr/materialCardViewElevatedStyle"
         android:layout_width="match_parent"

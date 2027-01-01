@@ -1,18 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:orientation="vertical">
+    <LinearLayout style="@style/Header">
+        <TextView style="@style/HeaderTitle" android:text="UMFloodwatch" />
+        <TextView style="@style/HeaderSubtitle" android:text="Spot it. Report it. Stay safe." />
+    </LinearLayout>
 
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="UM Flood Watch" android:textSize="28sp" android:textStyle="bold" />
-
-    <TextView android:id="@+id/tvRisk" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:layout_marginTop="24dp"
-        android:text="Checking forecast..." android:textSize="22sp" />
-
-    <TextView android:id="@+id/tvDetail" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:layout_marginTop="8dp"
-        android:textSize="16sp" />
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <LinearLayout style="@style/ScreenBody">
+        <com.google.android.material.card.MaterialCardView style="@style/AppCard">
+            <LinearLayout style="@style/CardBody">
+                <TextView android:id="@+id/tvRisk" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="Checking forecast..."
+                    android:textSize="24sp" android:textStyle="bold" android:drawablePadding="12dp"
+                    app:drawableStartCompat="@drawable/ic_dot" app:drawableTint="@color/risk_unknown" />
+                <TextView android:id="@+id/tvDetail" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <Button android:id="@+id/btnReport" style="@style/WideButton" android:text="Report a drain" />
+        </LinearLayout>
+    </ScrollView>
 </LinearLayout>
