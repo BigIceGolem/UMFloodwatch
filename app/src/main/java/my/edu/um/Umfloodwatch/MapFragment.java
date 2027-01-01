@@ -11,7 +11,7 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.core.text.HtmlCompat;
 import androidx.fragment.app.Fragment;
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import org.osmdroid.config.Configuration;
@@ -32,6 +32,7 @@ public class MapFragment extends Fragment {
     private MapView map;
     // Null until a forecast arrives, and stays null if it could not be fetched.
     private Double rainMm;
+    private final List<DrainSpot> spots = new ArrayList<>();
 
     public MapFragment() {
         super(R.layout.fragment_map);
@@ -74,6 +75,17 @@ public class MapFragment extends Fragment {
         map.getController().setZoom(zoom);
         map.getController().setCenter(new GeoPoint(latitude, longitude));
         showMarkers();
+
+        ReportRepository.getInstance(requireContext()).getAllReports(reports -> {
+            // The user may have left this tab while reports were loading.
+            if (getView() != view || reports == null) return;
+            spots.clear();
+            for (Report r : reports) {
+                spots.add(0, new DrainSpot(r.getLocationName(), r.getLatitude(), r.getLongitude(),
+                        r.getDrainStatus(), r.getDescription()));
+            }
+            showMarkers();
+        });
 
         WeatherService.getNext3HoursRainMm((rain, fromFallback) -> {
             // The user may have left this tab while the forecast was loading.
@@ -121,7 +133,7 @@ public class MapFragment extends Fragment {
 
     private void showMarkers() {
         map.getOverlays().clear();
-        for (DrainSpot spot : loadSpots()) {
+        for (DrainSpot spot : spots) {
             Drawable pin = ContextCompat.getDrawable(requireContext(), R.drawable.ic_map_pin).mutate();
             pin.setTint(ContextCompat.getColor(requireContext(), riskColour(riskFor(spot))));
 
@@ -160,14 +172,6 @@ public class MapFragment extends Fragment {
         }
     }
 
-    // TODO: replace these samples with reports from ReportRepository once it is merged,
-    // and remove the "Sample pins" tag from fragment_map.xml.
-    private static List<DrainSpot> loadSpots() {
-        return Arrays.asList(
-                new DrainSpot("Sample drain A", 3.1262, 101.6545, "blocked", "Leaves covering the grate."),
-                new DrainSpot("Sample drain B", 3.1215, 101.6590, "clear", ""),
-                new DrainSpot("Sample drain C", 3.1180, 101.6560, "unsure", "Photo was too dark."));
-    }
 
     private static class DrainSpot {
         final String locationName;

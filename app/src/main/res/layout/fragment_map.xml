@@ -66,6 +66,7 @@
                     android:paddingEnd="10dp"
                     android:paddingBottom="4dp"
                     android:text="Sample pins"
+                    android:visibility="gone"
                     android:textColor="?attr/colorOnSecondaryContainer"
                     android:textSize="12sp" />
             </LinearLayout>
