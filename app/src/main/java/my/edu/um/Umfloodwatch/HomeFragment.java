@@ -6,6 +6,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import java.util.Locale;
 
 public class HomeFragment extends Fragment {
     public HomeFragment() {
@@ -40,7 +41,7 @@ public class HomeFragment extends Fragment {
                 } else {
                     String level = RiskCalculator.riskLevel(blocked != null && blocked, rainMm);
                     risk.setText((blocked == null ? "Rain-only risk: " : "Flood risk: ") + level);
-                    detail.setText(rainMm + " mm forecast in the next 3 hours.\n" + drains);
+                    detail.setText(String.format(Locale.US, "%.1f mm forecast in the next 3 hours.\n", rainMm) + drains);
                 }
             });
         });
