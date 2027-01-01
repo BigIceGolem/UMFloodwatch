@@ -40,6 +40,7 @@ public class ReportFragment extends Fragment {
     private String photoPath;     // last photo actually taken
     private Double latitude;
     private Double longitude;
+    private Bitmap photoBitmap;
 
     // Opens the phone's camera app
     private final ActivityResultLauncher<Uri> takePhoto = registerForActivityResult(
@@ -59,6 +60,23 @@ public class ReportFragment extends Fragment {
                     showMessage("Location permission is needed to submit a report");
                 }
             });
+    private final ActivityResultLauncher<String[]> pickPhoto = registerForActivityResult(
+            new ActivityResultContracts.OpenDocument(), uri -> {
+                if (uri == null) return;
+                File folder = new File(requireContext().getFilesDir(), "photos");
+                folder.mkdirs();
+                File file = new File(folder, "drain_" + System.currentTimeMillis() + ".jpg");
+                try (InputStream in = requireContext().getContentResolver().openInputStream(uri);
+                     java.io.OutputStream out = new java.io.FileOutputStream(file)) {
+                    byte[] buffer = new byte[8192];
+                    int n;
+                    while ((n = in.read(buffer)) != -1) out.write(buffer, 0, n);
+                    photoPath = file.getAbsolutePath();
+                    showPhoto();
+                } catch (IOException e) {
+                    showMessage("Could not open that picture");
+                }
+            });
 
     public ReportFragment() {
         super(R.layout.fragment_report);
@@ -76,6 +94,10 @@ public class ReportFragment extends Fragment {
         }
 
         view.findViewById(R.id.button_photo).setOnClickListener(v -> openCamera());
+        view.findViewById(R.id.button_photo).setOnLongClickListener(v -> {
+            pickPhoto.launch(new String[]{"image/*"});
+            return true;
+        });
         view.findViewById(R.id.button_location).setOnClickListener(v -> requestLocation());
         view.findViewById(R.id.button_submit).setOnClickListener(v -> submit());
 
@@ -149,6 +171,7 @@ public class ReportFragment extends Fragment {
             bitmap = Bitmap.createBitmap(bitmap, 0, 0,
                     bitmap.getWidth(), bitmap.getHeight(), matrix, true);
         }
+        photoBitmap = bitmap;
         ((ImageView) view.findViewById(R.id.image_photo)).setImageBitmap(bitmap);
     }
 
@@ -233,8 +256,26 @@ public class ReportFragment extends Fragment {
         Button submitButton = view.findViewById(R.id.button_submit);
         submitButton.setEnabled(false);   // stops double submissions
 
-        // UNSURE until the AI check is added
-        Report report = new Report(Report.UNSURE, name, description,
+        String status = Report.UNSURE;
+        try {
+            DrainClassifier classifier = new DrainClassifier(requireContext());
+            DrainCheckResult result = classifier.classify(photoBitmap);
+            classifier.close();
+            if (result.status != DrainCheckResult.Status.UNSURE
+                    && result.rawLabel.equalsIgnoreCase("Not Drain")) {
+                showMessage("That doesn't look like a drain. Please retake the photo");
+                submitButton.setEnabled(true);
+                return;
+            }
+            if (result.status == DrainCheckResult.Status.BLOCKED) status = Report.BLOCKED;
+            if (result.status == DrainCheckResult.Status.CLEAR) status = Report.CLEAR;
+            showMessage("AI: " + result.rawLabel + " (" + Math.round(result.confidence * 100) + "%)");
+        } catch (Exception e) {
+            android.util.Log.e("ReportFragment", "AI check failed", e);
+            showMessage("AI check failed");
+        }
+
+        Report report = new Report(status, name, description,
                 uriFor(photoPath).toString(), latitude, longitude);
 
         ReportRepository.getInstance(requireContext()).addReport(report, id -> {

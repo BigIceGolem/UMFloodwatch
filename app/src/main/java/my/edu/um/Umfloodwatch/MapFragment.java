@@ -81,7 +81,7 @@ public class MapFragment extends Fragment {
             if (getView() != view || reports == null) return;
             spots.clear();
             for (Report r : reports) {
-                spots.add(new DrainSpot(r.getLocationName(), r.getLatitude(), r.getLongitude(),
+                spots.add(0, new DrainSpot(r.getLocationName(), r.getLatitude(), r.getLongitude(),
                         r.getDrainStatus(), r.getDescription()));
             }
             showMarkers();
