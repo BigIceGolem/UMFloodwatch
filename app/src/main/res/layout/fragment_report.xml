@@ -20,7 +20,7 @@
                     android:contentDescription="Photo of the drain" android:scaleType="fitCenter" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-        <Button android:id="@+id/button_photo" style="@style/WideButton" android:text="Take photo" android:theme="@style/ThemeOverlay.Material3" app:strokeColor="@color/brand_blue" android:textColor="@color/brand_blue" android:backgroundTint="@android:color/transparent" app:strokeWidth="1dp" />
+        <Button android:id="@+id/button_photo" style="@style/WideButton" android:text="Take photo\n(hold to choose from gallery)" android:theme="@style/ThemeOverlay.Material3" app:strokeColor="@color/brand_blue" android:textColor="@color/brand_blue" android:backgroundTint="@android:color/transparent" app:strokeWidth="1dp" />
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="12dp" android:hint="Location name (e.g. near KK8)">
