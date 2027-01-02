@@ -11,6 +11,9 @@ import androidx.core.widget.TextViewCompat;
 import androidx.fragment.app.Fragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import java.util.Locale;
+import android.content.Intent;
+import android.widget.Button;
+import com.google.firebase.auth.FirebaseAuth;
 
 public class HomeFragment extends Fragment {
     public HomeFragment() {
@@ -53,6 +56,26 @@ public class HomeFragment extends Fragment {
                     detail.setText(String.format(Locale.US, "%.1f mm forecast in the next 3 hours.\n", rainMm) + drains);
                 }
             });
+        });
+    }
+    @Override
+    public void onResume() {
+        super.onResume();
+        updateAccountButton();
+    }
+
+    /** Shows "Log out" when logged in, otherwise "Log in". */
+    private void updateAccountButton() {
+        Button account = requireView().findViewById(R.id.btnAccount);
+        boolean loggedIn = LoginActivity.isLoggedIn();
+        account.setText(loggedIn ? "Log out" : "Log in");
+        account.setOnClickListener(v -> {
+            if (loggedIn) {
+                FirebaseAuth.getInstance().signOut();
+                updateAccountButton();
+            } else {
+                startActivity(new Intent(requireContext(), LoginActivity.class));
+            }
         });
     }
 }
