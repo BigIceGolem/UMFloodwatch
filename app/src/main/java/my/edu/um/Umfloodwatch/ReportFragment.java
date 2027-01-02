@@ -32,7 +32,7 @@ import androidx.fragment.app.Fragment;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-
+import android.content.Intent;
 /** Take a photo of a drain, add details and save the report. */
 public class ReportFragment extends Fragment {
 
@@ -234,6 +234,12 @@ public class ReportFragment extends Fragment {
     // ---------- Submit ----------
 
     private void submit() {
+        if (!LoginActivity.isLoggedIn()) {
+            showMessage("Log in with your Siswamail to submit");
+            startActivity(new Intent(requireContext(), LoginActivity.class));
+            return;
+        }
+
         View view = requireView();
         EditText nameInput = view.findViewById(R.id.input_location_name);
         EditText descriptionInput = view.findViewById(R.id.input_description);

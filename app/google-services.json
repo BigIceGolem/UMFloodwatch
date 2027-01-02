@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "916993848402",
+    "project_id": "umfloodwatch-8ad1e",
+    "storage_bucket": "umfloodwatch-8ad1e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:916993848402:android:01fb6b136e089c753cdb8b",
+        "android_client_info": {
+          "package_name": "my.edu.um.Umfloodwatch"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCsIMazsulwiB_8UFrDt7BAFlIlhEobFxU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

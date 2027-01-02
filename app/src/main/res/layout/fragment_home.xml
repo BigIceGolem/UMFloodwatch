@@ -25,6 +25,12 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
         <Button android:id="@+id/btnReport" style="@style/WideButton" android:text="Report a drain" />
+            <Button android:id="@+id/btnAccount"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="Log in" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>
